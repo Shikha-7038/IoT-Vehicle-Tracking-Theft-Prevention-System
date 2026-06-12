@@ -1,0 +1,11 @@
+flask==2.3.3
+flask-socketio==5.3.4
+python-socketio==5.9.0
+folium==0.15.1
+pandas==2.0.3
+geopy==2.4.1
+reportlab==4.0.4
+matplotlib==3.7.2
+numpy==1.24.3
+python-dotenv==1.0.0
+requests==2.31.0

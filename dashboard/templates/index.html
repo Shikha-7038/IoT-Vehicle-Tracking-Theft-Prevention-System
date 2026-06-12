@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Vehicle Tracking System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 30px;
+            color: white;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ff4444;
+        }
+
+        .status-dot.connected {
+            background: #00ff88;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .card-header h2 {
+            font-size: 18px;
+            margin: 0;
+            color: #333;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Map */
+        #map {
+            height: 450px;
+            border-radius: 8px;
+            background: #e9ecef;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-top: 8px;
+        }
+
+        /* Alerts */
+        .alert-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .alert-item {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #fff5f5;
+            border-radius: 8px;
+            border-left: 3px solid #dc3545;
+        }
+
+        .alert-message {
+            font-weight: 600;
+            font-size: 13px;
+            color: #dc3545;
+        }
+
+        .alert-time {
+            font-size: 10px;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        .no-alerts {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+        }
+
+        /* History Table */
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .history-table th {
+            text-align: left;
+            padding: 10px;
+            background: #f8f9fa;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .history-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .history-container {
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .inside {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .outside {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 1px solid #e9ecef;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .info-box p {
+            font-size: 12px;
+            color: #6c757d;
+            margin: 5px 0;
+        }
+
+        hr {
+            border-color: #dee2e6;
+            margin: 10px 0;
+        }
+
+        /* Coordinates */
+        .coords {
+            font-size: 12px;
+            color: #6c757d;
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        /* Buttons */
+        .btn-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <span class="logo-icon">🚗</span>
+            <span class="logo-text">IoT Vehicle Tracking & Theft Prevention</span>
+        </div>
+        <div class="status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Connecting...</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="grid">
+            <!-- Left Column -->
+            <div>
+                <!-- Map Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📍 Live Vehicle Location</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="map"></div>
+                        <div style="margin-top: 15px; text-align: center;">
+                            <a id="gmapsLink" href="#" target="_blank" class="btn-link">🗺️ Open in Google Maps →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📜 Recent Location History (Last 20)</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="history-container">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Latitude</th>
+                                        <th>Longitude</th>
+                                        <th>Speed</th>
+                                        <th>Zone</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyBody">
+                                    <tr><td colspan="5" style="text-align:center; color:#6c757d;">⏳ Run simulation to see data</td></tr>
+                                </tbody>
+                             </>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Stats Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📊 Vehicle Status</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="stats-grid">
+                            <div class="stat">
+                                <div class="stat-label">STATUS</div>
+                                <div class="stat-value" id="statusValue">--</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-label">SPEED</div>
+                                <div class="stat-value" id="speedValue">-- km/h</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-label">GEOFENCE</div>
+                                <div class="stat-value" id="geofenceValue">--</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-label">ALERTS</div>
+                                <div class="stat-value" id="alertCount">0</div>
+                            </div>
+                        </div>
+                        <div class="coords">
+                            📍 <span id="currentLat">--</span> , <span id="currentLon">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alerts Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>🚨 Live Alerts</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="alertList" class="alert-list">
+                            <div class="no-alerts">✅ No active alerts</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Card -->
+                <div class="info-box">
+                    <h3>🎮 How to Use</h3>
+                    <p>1️⃣ Open terminal and run: <strong>python app/main.py</strong></p>
+                    <p>2️⃣ Select <strong>Option 1</strong> (Dashboard + Simulation)</p>
+                    <p>3️⃣ Enter duration (e.g., 60 seconds)</p>
+                    <p>4️⃣ Watch the vehicle move on this map!</p>
+                    <hr>
+                    <p>🔴 <strong>Theft Mode</strong> → Red theft alerts</p>
+                    <p>⚠️ <strong>Breach Mode</strong> → Leaves safe zone</p>
+                    <p>🚗 <strong>Normal Mode</strong> → Normal driving</p>
+                    <p>🅿️ <strong>Parked Mode</strong> → Stationary</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Global variables
+        let map, marker, circle;
+        let alertCounter = 0;
+        let socket;
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Dashboard loading...");
+            initMap();
+            connectSocket();
+            loadHistory();
+            loadAlerts();
+            
+            // Auto refresh every 5 seconds
+            setInterval(loadHistory, 5000);
+            setInterval(loadAlerts, 5000);
+        });
+
+        // Initialize Leaflet map with LIGHT tiles
+        function initMap() {
+            map = L.map('map').setView([12.9716, 77.5946], 14);
+            
+            // Use LIGHT map tiles (much easier to see!)
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+                subdomains: 'abcd',
+                maxZoom: 19,
+                minZoom: 3
+            }).addTo(map);
+            
+            // Custom vehicle marker
+            const carIcon = L.divIcon({
+                html: '🚗',
+                iconSize: [35, 35],
+                className: 'vehicle-marker',
+                popupAnchor: [0, -15]
+            });
+            
+            marker = L.marker([12.9716, 77.5946], { icon: carIcon }).addTo(map);
+            marker.bindPopup('<b>🚗 Vehicle Location</b><br>Waiting for data...');
+        }
+
+        // Connect to WebSocket
+        function connectSocket() {
+            socket = io();
+            
+            socket.on('connect', () => {
+                console.log("Connected to server");
+                document.getElementById('statusDot').className = 'status-dot connected';
+                document.getElementById('statusText').innerHTML = 'Connected ✅';
+                socket.emit('get_update');
+            });
+            
+            socket.on('disconnect', () => {
+                console.log("Disconnected from server");
+                document.getElementById('statusDot').className = 'status-dot';
+                document.getElementById('statusText').innerHTML = 'Disconnected ❌';
+            });
+            
+            socket.on('vehicle_update', (data) => {
+                console.log("Update received:", data);
+                updateUI(data);
+            });
+        }
+
+        // Update UI with vehicle data
+        function updateUI(data) {
+            // Update stats
+            document.getElementById('statusValue').innerHTML = data.status || '--';
+            document.getElementById('speedValue').innerHTML = data.speed_kmh ? data.speed_kmh.toFixed(1) + ' km/h' : '-- km/h';
+            
+            const zoneText = data.is_inside_geofence ? '✅ INSIDE' : '❌ OUTSIDE';
+            const zoneColor = data.is_inside_geofence ? '#28a745' : '#dc3545';
+            document.getElementById('geofenceValue').innerHTML = zoneText;
+            document.getElementById('geofenceValue').style.color = zoneColor;
+            
+            document.getElementById('currentLat').innerHTML = data.latitude ? data.latitude.toFixed(6) : '--';
+            document.getElementById('currentLon').innerHTML = data.longitude ? data.longitude.toFixed(6) : '--';
+            
+            // Update map
+            if (data.latitude && data.longitude) {
+                marker.setLatLng([data.latitude, data.longitude]);
+                marker.setPopupContent(`
+                    <b>🚗 Vehicle Location</b><br>
+                    Speed: ${data.speed_kmh || 0} km/h<br>
+                    Status: ${data.status || '--'}<br>
+                    Geofence: ${data.is_inside_geofence ? 'Inside ✅' : 'Outside ❌'}
+                `);
+                
+                // Smooth map centering (only if vehicle moved significantly)
+                const center = map.getCenter();
+                const distance = Math.hypot(center.lat - data.latitude, center.lng - data.longitude);
+                if (distance > 0.01) {
+                    map.setView([data.latitude, data.longitude], 15);
+                }
+                
+                // Update Google Maps link
+                const gmapsLink = document.getElementById('gmapsLink');
+                gmapsLink.href = `https://www.google.com/maps?q=${data.latitude},${data.longitude}`;
+                
+                // Update geofence circle
+                fetch('/api/geofence_info')
+                    .then(res => res.json())
+                    .then(gf => {
+                        if (circle) map.removeLayer(circle);
+                        circle = L.circle([gf.center_lat, gf.center_lon], {
+                            color: data.is_inside_geofence ? '#28a745' : '#dc3545',
+                            fillColor: data.is_inside_geofence ? '#28a745' : '#dc3545',
+                            fillOpacity: 0.1,
+                            radius: gf.radius,
+                            weight: 2
+                        }).addTo(map);
+                        circle.bindPopup(`<b>🛡️ Geofence</b><br>Radius: ${gf.radius}m<br>Center: ${gf.center_lat}, ${gf.center_lon}`);
+                    })
+                    .catch(err => console.error('Geofence error:', err));
+            }
+            
+            // Handle alerts
+            if (data.alert && data.alert !== 'NONE') {
+                addAlert(data.alert, data.speed_kmh);
+            }
+        }
+
+        // Add alert to list
+        function addAlert(type, speed) {
+            alertCounter++;
+            document.getElementById('alertCount').innerHTML = alertCounter;
+            
+            const alertContainer = document.getElementById('alertList');
+            
+            // Remove no-alerts placeholder
+            if (alertContainer.querySelector('.no-alerts')) {
+                alertContainer.innerHTML = '';
+            }
+            
+            let message = '';
+            let icon = '⚠️';
+            
+            if (type.includes('THEFT') || type.includes('UNAUTHORIZED')) {
+                message = '🔴 THEFT ALERT: Vehicle moving without authorization!';
+                icon = '🚨';
+            } else if (type.includes('GEOFENCE')) {
+                message = '⚠️ GEOFENCE ALERT: Vehicle has left the safe zone!';
+                icon = '⚠️';
+            } else {
+                message = `${icon} ALERT: ${type}`;
+            }
+            
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString();
+            
+            const alertHtml = `
+                <div class="alert-item">
+                    <div class="alert-message">${icon} ${message}</div>
+                    <div class="alert-time">📍 Speed: ${speed || 0} km/h | ${timeStr}</div>
+                </div>
+            `;
+            
+            alertContainer.insertAdjacentHTML('afterbegin', alertHtml);
+            
+            // Keep only last 10 alerts
+            while (alertContainer.children.length > 10) {
+                alertContainer.removeChild(alertContainer.lastChild);
+            }
+            
+            // Flash the alert count
+            const alertCountEl = document.getElementById('alertCount');
+            alertCountEl.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                alertCountEl.style.transform = 'scale(1)';
+            }, 300);
+        }
+
+        // Load history from API
+        function loadHistory() {
+            fetch('/api/history')
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.getElementById('historyBody');
+                    
+                    if (!data.history || data.history.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#6c757d;">📭 No history yet. Run simulation first!</td></tr>';
+                        return;
+                    }
+                    
+                    tbody.innerHTML = data.history.map(h => `
+                        <tr>
+                            <td>${h.time || '--'}</td>
+                            <td>${h.lat?.toFixed(5) || '--'}</td>
+                            <td>${h.lon?.toFixed(5) || '--'}</td>
+                            <td>${h.speed || 0} km/h</td>
+                            <td class="${h.inside ? 'inside' : 'outside'}">${h.inside ? '✅ Inside' : '❌ Outside'}</td>
+                        </tr>
+                    `).join('');
+                })
+                .catch(err => console.error('History error:', err));
+        }
+
+        // Load alerts from API (for historical alerts)
+        function loadAlerts() {
+            fetch('/api/alerts')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.alerts && data.alerts.length > 0) {
+                        const alertContainer = document.getElementById('alertList');
+                        // Only update if no live alerts are showing
+                        if (alertContainer.children.length === 0 || (alertContainer.children.length === 1 && alertContainer.querySelector('.no-alerts'))) {
+                            alertContainer.innerHTML = data.alerts.slice(0, 5).map(a => `
+                                <div class="alert-item">
+                                    <div class="alert-message">${a.type?.includes('THEFT') ? '🚨 THEFT ALERT' : '⚠️ GEOFENCE ALERT'}</div>
+                                    <div class="alert-time">${a.time || '--'} | ${a.message?.substring(0, 50) || ''}</div>
+                                </div>
+                            `).join('');
+                            alertCounter = data.alerts.length;
+                            document.getElementById('alertCount').innerHTML = alertCounter;
+                        }
+                    }
+                })
+                .catch(err => console.error('Alerts error:', err));
+        }
+    </script>
+</body>
+</html>

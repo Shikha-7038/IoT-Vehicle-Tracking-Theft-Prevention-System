@@ -1,0 +1,206 @@
+[
+  {
+    "timestamp": "2026-06-11T19:32:58.206454",
+    "type": "GEOFENCE_BREACH",
+    "severity": "MEDIUM",
+    "message": "Vehicle has left the safe zone!",
+    "details": "Check if this movement is authorized",
+    "location": {
+      "timestamp": "2026-06-11T19:32:58.206454",
+      "latitude": 12.968274,
+      "longitude": 77.591345,
+      "speed_kmh": 40,
+      "heading": 223.7,
+      "mode": "normal",
+      "is_moving": true,
+      "google_maps_link": "https://www.google.com/maps?q=12.968274170515897,77.59134472188222"
+    }
+  },
+  {
+    "timestamp": "2026-06-11T19:44:50.171577",
+    "type": "HIGH_SPEED_THEFT",
+    "severity": "CRITICAL",
+    "message": "THEFT IN PROGRESS! Vehicle at high speed: 80 km/h!",
+    "details": "Immediate action required",
+    "location": {
+      "timestamp": "2026-06-11T19:44:50.169549",
+      "latitude": 12.971993,
+      "longitude": 77.594602,
+      "speed_kmh": 80,
+      "heading": 0,
+      "mode": "theft",
+      "is_moving": true,
+      "google_maps_link": "https://www.google.com/maps?q=12.971993387388265,77.59460221165395"
+    }
+  },
+  {
+    "timestamp": "2026-06-11T19:45:50.628519",
+    "type": "HIGH_SPEED_THEFT",
+    "severity": "CRITICAL",
+    "message": "THEFT IN PROGRESS! Vehicle at high speed: 80 km/h!",
+    "details": "Immediate action required",
+    "location": {
+      "timestamp": "2026-06-11T19:45:50.628519",
+      "latitude": 12.977904,
+      "longitude": 77.59188,
+      "speed_kmh": 80,
+      "heading": 269.5,
+      "mode": "theft",
+      "is_moving": true,
+      "google_maps_link": "https://www.google.com/maps?q=12.97790422830607,77.59188039745803"
+    }
+  },
+  {
+    "timestamp": "2026-06-11T19:46:51.213654",
+    "type": "HIGH_SPEED_THEFT",
+    "severity": "CRITICAL",
+    "message": "THEFT IN PROGRESS! Vehicle at high speed: 80 km/h!",
+    "details": "Immediate action required",
+    "location": {
+      "timestamp": "2026-06-11T19:46:51.211900",
+      "latitude": 12.978974,
+      "longitude": 77.582672,
+      "speed_kmh": 80,
+      "heading": 32.5,
+      "mode": "theft",
+      "is_moving": true,
+      "google_maps_link": "https://www.google.com/maps?q=12.978974137333996,77.58267163119346"
+    }
+  },
+  {
+    "timestamp": "2026-06-11T19:47:51.642017",
+    "type": "HIGH_SPEED_THEFT",
+    "severity": "CRITICAL",
+    "message": "THEFT IN PROGRESS! Vehicle at high speed: 80 km/h!",
+    "details": "Immediate action required",
+    "location": {
+      "timestamp": "2026-06-11T19:47:51.642017",
+      "latitude": 12.989751,
+      "longitude": 77.58305,
+      "speed_kmh": 80,
+      "heading": 319.6,
+      "mode": "theft",
+      "is_moving": true,
+      "google_maps_link": "https://www.google.com/maps?q=12.989751368357675,77.58305026370097"
+    }
+  },
+  {
+    "timestamp": "2026-06-11T19:48:52.247624",
+    "type": "HIGH_SPEED_THEFT",
+    "severity": "CRITICAL",
+    "message": "THEFT IN PROGRESS! Vehicle at high speed: 80 km/h!",
+    "details": "Immediate action required",
+    "location": {
+      "timestamp": "2026-06-11T19:48:52.247624",
+      "latitude": 12.985805,
+      "longitude": 77.58856,
+      "speed_kmh": 80,
+      "heading": 161.9,
+      "mode": "theft",
+      "is_moving": true,
+      "google_maps_link": "https://www.google.com/maps?q=12.98580517250915,77.5885600161162"
+    }
+  },
+  {
+    "timestamp": "2026-06-11T19:49:52.679826",
+    "type": "HIGH_SPEED_THEFT",
+    "severity": "CRITICAL",
+    "message": "THEFT IN PROGRESS! Vehicle at high speed: 80 km/h!",
+    "details": "Immediate action required",
+    "location": {
+      "timestamp": "2026-06-11T19:49:52.679826",
+      "latitude": 12.989513,
+      "longitude": 77.593751,
+      "speed_kmh": 80,
+      "heading": 330.8,
+      "mode": "theft",
+      "is_moving": true,
+      "google_maps_link": "https://www.google.com/maps?q=12.989513416785803,77.59375135143823"
+    }
+  },
+  {
+    "timestamp": "2026-06-11T20:28:19.821988",
+    "type": "HIGH_SPEED_THEFT",
+    "severity": "CRITICAL",
+    "message": "THEFT IN PROGRESS! Vehicle at high speed: 80 km/h!",
+    "details": "Immediate action required",
+    "location": {
+      "timestamp": "2026-06-11T20:28:19.819826",
+      "latitude": 12.973267,
+      "longitude": 77.594195,
+      "speed_kmh": 80,
+      "heading": 346.5,
+      "mode": "theft",
+      "is_moving": true,
+      "google_maps_link": "https://www.google.com/maps?q=12.973267422961177,77.59419517693857"
+    }
+  },
+  {
+    "timestamp": "2026-06-11T20:39:22.279226",
+    "type": "GEOFENCE_BREACH",
+    "severity": "MEDIUM",
+    "message": "Vehicle has left the safe zone!",
+    "details": "Check if this movement is authorized",
+    "location": {
+      "timestamp": "2026-06-11T20:39:22.275651",
+      "latitude": 12.976176,
+      "longitude": 77.595281,
+      "speed_kmh": 40,
+      "heading": 8.4,
+      "mode": "normal",
+      "is_moving": true,
+      "google_maps_link": "https://www.google.com/maps?q=12.976176024856473,77.59528100855756"
+    }
+  },
+  {
+    "timestamp": "2026-06-11T20:46:01.091321",
+    "type": "GEOFENCE_BREACH",
+    "severity": "MEDIUM",
+    "message": "Vehicle has left the safe zone!",
+    "details": "Check if this movement is authorized",
+    "location": {
+      "timestamp": "2026-06-11T20:46:01.087664",
+      "latitude": 12.97453,
+      "longitude": 77.598299,
+      "speed_kmh": 40,
+      "heading": 51.1,
+      "mode": "normal",
+      "is_moving": true,
+      "google_maps_link": "https://www.google.com/maps?q=12.97452954798695,77.59829914714311"
+    }
+  },
+  {
+    "timestamp": "2026-06-12T14:39:23.563386",
+    "type": "GEOFENCE_BREACH",
+    "severity": "MEDIUM",
+    "message": "Vehicle has left the safe zone!",
+    "details": "Check if this movement is authorized",
+    "location": {
+      "timestamp": "2026-06-12T14:39:23.559348",
+      "latitude": 12.963292,
+      "longitude": 77.614308,
+      "speed_kmh": 40,
+      "heading": 113.4,
+      "mode": "normal",
+      "is_moving": true,
+      "google_maps_link": "https://www.google.com/maps?q=12.963291717459944,77.61430821428975"
+    }
+  },
+  {
+    "timestamp": "2026-06-12T14:40:25.192557",
+    "type": "GEOFENCE_BREACH",
+    "severity": "MEDIUM",
+    "message": "Vehicle has left the safe zone!",
+    "details": "Check if this movement is authorized",
+    "location": {
+      "timestamp": "2026-06-12T14:40:25.190523",
+      "latitude": 12.964089,
+      "longitude": 77.614762,
+      "speed_kmh": 40,
+      "heading": 100.3,
+      "mode": "normal",
+      "is_moving": true,
+      "google_maps_link": "https://www.google.com/maps?q=12.964088712711414,77.61476206517239"
+    }
+  }
+]

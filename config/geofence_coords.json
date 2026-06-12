@@ -1,0 +1,7 @@
+{
+    "center_latitude": 12.9716,
+    "center_longitude": 77.5946,
+    "radius_meters": 500,
+    "name": "Home Safe Zone",
+    "description": "Vehicle's authorized parking area"
+}

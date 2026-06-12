@@ -1,0 +1,3 @@
+"""
+Dashboard package - Minimal version
+"""

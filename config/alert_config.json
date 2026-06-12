@@ -1,0 +1,15 @@
+{
+    "alert_levels": {
+        "INFO": {"color": "blue", "priority": 1},
+        "WARNING": {"color": "yellow", "priority": 2},
+        "THEFT": {"color": "red", "priority": 3},
+        "GEOFENCE_BREACH": {"color": "orange", "priority": 3}
+    },
+    "alert_messages": {
+        "THEFT_DETECTED": "🚨 THEFT ALERT! Vehicle is moving without authorization!",
+        "GEOFENCE_BREACH": "⚠️ Geofence Breach! Vehicle has left the safe zone!",
+        "SPEED_VIOLATION": "⚠️ Speed Violation! Vehicle exceeding safe speed!",
+        "VEHICLE_PARKED": "ℹ️ Vehicle is parked safely",
+        "VEHICLE_MOVING_NORMAL": "✅ Vehicle moving within safe zone"
+    }
+}
